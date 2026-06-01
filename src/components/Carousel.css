@@ -1,0 +1,68 @@
+.carousel-container {
+  width: 100%;
+  max-width: 1200px; /* 👈 On passe de 800px à 1200px pour laisser respirer les côtés */
+  margin: 0 auto;
+  padding: 20px 0;
+  position: relative;
+}
+
+/* --- CE QUI CHANGE COMMENCE ICI --- */
+
+/* 1. On modifie .card pour ajouter le flou, réduire la taille des côtés et adoucir l'animation */
+.card {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  
+  /* Une transition magique super fluide pour le zoom et le flou */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+  
+  /* Les cartes sur les côtés seront plus petites, transparentes et floues */
+  transform: scale(0.85); 
+  opacity: 0.4;
+  filter: blur(2px); 
+}
+
+/* 2. On force une hauteur d'image identique pour que le rendu soit parfait */
+.card img {
+  width: 100%;
+  height: 400px; /* Aligne toutes les images à la même hauteur */
+  object-fit: cover; /* Évite que tes photos soient déformées/écrasées */
+  display: block;
+}
+
+/* 3. On met à jour .card-active pour enlever le flou et zoomer proprement au centre */
+.card-active {
+  opacity: 1 !important;
+  transform: scale(1.05) !important; /* La carte du milieu grandit */
+  filter: blur(0px) !important; /* Elle devient totalement nette */
+  border: 4px solid #a855f7; /* Ta bordure violette */
+  box-shadow: 0 15px 30px rgba(168, 85, 247, 0.25); /* Petite lueur violette en bonus */
+}
+
+/* --- CE QUI CHANGE S'ARRÊTE ICI --- */
+
+/* Personnalisation des flèches Swiper pour coller à la maquette */
+.swiper-button-next, .swiper-button-prev {
+  color: #718096 !important;
+}
+
+/* Zone de texte sous le carrousel */
+.activity-info {
+  text-align: center;
+  margin-top: -px;
+}
+
+.activity-info h3 {
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.activity-info p {
+  color: #4a5568;
+  white-space: pre-line; 
+  font-size: 1.3rem;
+  line-height: 1.5;
+}

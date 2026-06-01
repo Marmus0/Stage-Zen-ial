@@ -1,0 +1,41 @@
+.main-footer {
+  width: 100%;
+  background: linear-gradient(90deg, #001f3f 0%, #0056b3 100%); /* Dégradé bleu */
+  color: white;
+  padding: 15px 0;
+  margin-top: auto; /* Pousse le footer vers le bas si la page est vide */
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.footer-left a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-left a:hover {
+  text-decoration: underline;
+}
+
+.footer-right {
+  display: flex;
+  gap: 20px; /* Espace entre les icônes */
+}
+
+.footer-right a {
+  color: white;
+  font-size: 1.4rem;
+  transition: transform 0.2s;
+}
+
+.footer-right a:hover {
+  transform: scale(1.2); /* Effet de zoom au survol */
+}
