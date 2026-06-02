@@ -1,34 +1,39 @@
 import React, { useState } from 'react';
 import './Header.css';
-import logoZenial from '../assets/logo.png'; // Vérifie bien le nom de ton fichier logo
+import logoZenial from '../assets/logo.png'; 
 
-export default function Header() {
+export default function Header({ changePage }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
+  const goToPage = (pageName) => {
+    if (changePage) changePage(pageName);
+    setIsMenuOpen(false); 
+  };
+
   return (
     <header className="main-header">
       <div className="header-container">
-        {/* À GAUCHE : Le Logo agrandi */}
-        <div className="header-logo">
+        {/* À GAUCHE : Logo */}
+        <div className="header-logo" onClick={() => goToPage('accueil')} style={{ cursor: 'pointer' }}>
           <img src={logoZenial} alt="Zeni'al Logo" />
         </div>
 
-        {/* AU MILIEU : Bouton visible UNIQUEMENT sur mobile */}
+        {/* AU MILIEU : Bouton mobile */}
         <button className="mobile-connect-btn">Se connecter</button>
 
-        {/* À DROITE : La navigation ordinateur espacée */}
+        {/* À DROITE : Navigation ordinateur */}
         <nav className="desktop-nav">
-          <a href="#page1">livres</a>
-          <a href="#page2">one woman show</a>
-          <a href="#page3">zen'ial</a>
-          <a href="#register" className="register-link">s'inscrire</a>
+          <a onClick={() => goToPage('livres')} style={{ cursor: 'pointer' }}>Livres</a>
+          <a onClick={() => goToPage('show')} style={{ cursor: 'pointer' }}>One woman show</a>
+          <a onClick={() => goToPage('zenial')} style={{ cursor: 'pointer' }}>Zen'ial</a> 
+          <a onClick={() => goToPage('inscription')} className="register-link" style={{ cursor: 'pointer' }}>S'inscrire</a>
         </nav>
 
-        {/* À DROITE : Le bouton Burger (Mobile) */}
+        {/* À DROITE : Bouton Burger */}
         <button className={`burger-menu ${isMenuOpen ? 'open' : ''}`} onClick={toggleMenu} aria-label="Menu">
           <span className="burger-bar"></span>
           <span className="burger-bar"></span>
@@ -38,9 +43,11 @@ export default function Header() {
 
       {/* MENU DÉROULANT MOBILE */}
       <nav className={`mobile-nav ${isMenuOpen ? 'active' : ''}`}>
-        <a href="#page1" onClick={toggleMenu}>page 1</a>
-        <a href="#page2" onClick={toggleMenu}>page 2</a>
-        <a href="#page3" onClick={toggleMenu}>page 3</a>
+        <a onClick={() => goToPage('livres')} style={{ cursor: 'pointer' }}>Livres</a>
+        <a onClick={() => goToPage('show')} style={{ cursor: 'pointer' }}>One woman show</a>
+        <a onClick={() => goToPage('zenial')} style={{ cursor: 'pointer' }}>Zen'ial</a>
+        {/* 👈 AJOUTÉ ICI : Le lien d'inscription pour les utilisateurs sur téléphone */}
+        <a onClick={() => goToPage('inscription')} style={{ cursor: 'pointer', fontWeight: 'bold' }}>S'inscrire</a>
       </nav>
     </header>
   );

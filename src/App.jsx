@@ -1,21 +1,40 @@
-import React from 'react';
-import Header from './components/Header'; // On importe ton nouveau composant réutilisable
+import React, { useState } from 'react';
+import Header from './components/Header';
 import Carousel from './components/Carousel';
+import Livres from './components/Livres'; 
+import OneWomanShow from './components/OneWomanShow'; 
+import ZenialPage from './components/ZenialPage';     
+import Inscription from './components/Inscription'; // 👈 Nouveau
 import Footer from './components/Footer';
-import './index.css'; // Import des styles globaux de structure
+import './index.css';
 
 function App() {
+  const [currentPage, setCurrentPage] = useState('accueil');
+
+  const renderMainContent = () => {
+    switch (currentPage) {
+      case 'livres':
+        return <Livres />;
+      case 'show':
+        return <OneWomanShow />;
+      case 'zenial':
+        return <ZenialPage />;
+      case 'inscription': // 👈 Nouveau cas
+        return <Inscription />;
+      case 'accueil':
+      default:
+        return <Carousel />;
+    }
+  };
+
   return (
     <div className="app-layout">
-      {/* Ton composant Header indépendant et réutilisable */}
-      <Header />
+      <Header changePage={setCurrentPage} />
 
-      {/* Contenu principal */}
       <main className="app-content">
-        <Carousel />
+        {renderMainContent()}
       </main>
 
-      {/* Pied de page */}
       <Footer />
     </div>
   );
