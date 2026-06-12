@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 
-// Import des styles obligatoires de Swiper
+// Import des styles de Swiper
 import 'swiper/css';
 import 'swiper/css/navigation';
 import './Carousel.css'; 
@@ -32,7 +32,7 @@ const ACTIVITIES = [
 ];
 
 export default function Carousel() {
-  // On commence directement à l'index 1 (la 2ème image) pour qu'elle soit centrée au démarrage
+  
   const [activeIndex, setActiveIndex] = useState(1);
 
   return (
@@ -41,11 +41,11 @@ export default function Carousel() {
         modules={[Navigation]}
         navigation={true}
         grabCursor={true}
-        centeredSlides={true}       // Garde l'élément actif au milieu
-        slidesPerView={3}           // Affiche tes 3 images côte à côte
-        spaceBetween={30}           // Espace entre les cartes
-        loop={false}                // 👈 DÉSACTIVÉ : indispensable car tu as 3 activités
-        initialSlide={1}            // 👈 Démarre sur la deuxième image (au centre)
+        centeredSlides={true}       
+        slidesPerView={3}           
+        spaceBetween={30}           
+        loop={false}                
+        initialSlide={1}            
         onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
         className="mySwiper"
       >

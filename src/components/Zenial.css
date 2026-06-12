@@ -1,0 +1,115 @@
+/* ==========================================================================
+   1. STRUCTURE MOBILE (MAQUETTE MOBILE FIRST)
+   ========================================================================== */
+
+.zn-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  background-color: #ffffff;
+  font-family: sans-serif;
+}
+
+.zn-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Sections mobiles : Image puis Texte */
+.zn-section-first, 
+.zn-section-second {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Style général des conteneurs d'images avec coins arrondis */
+.zn-img-wrapper {
+  width: 100%;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.zn-img-wrapper img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Styles des textes */
+.zn-text-block h2 {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: #000000;
+}
+
+.zn-text-block p {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* Gestion de la 3ème image sur mobile */
+.mobile-only {
+  display: block;
+}
+
+
+/* ==========================================================================
+   2. VERSION PC (Écrans larges - Disposition Maquette PC)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .zn-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    gap: 40px;
+  }
+
+  /* Cache la 3ème image sur PC car la maquette n'en a que 2 au total */
+  .mobile-only {
+    display: none;
+  }
+
+  /* Haut sur PC : Texte à gauche (35%), Image principale à droite (60%) */
+  .zn-section-first {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 5%;
+  }
+
+  .zn-section-first .description {
+    width: 35%;
+    order: 1; /* Force le texte au début */
+  }
+
+  .zn-section-first .principal {
+    width: 60%;
+    order: 2; /* Force l'image à droite */
+  }
+
+  /* Bas sur PC : Image secondaire à gauche (40%), Texte info à droite (55%) */
+  .zn-section-second {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 5%;
+    margin-top: -50px; /* Effet de décalage escalier comme sur ton dessin */
+  }
+
+  .zn-section-second .secondaire {
+    width: 40%;
+    order: 1; /* L'image passe à gauche */
+  }
+
+  .zn-section-second .info-sup {
+    width: 55%;
+    order: 2; /* Le texte passe à droite */
+    padding-top: 100px; /* Aligne le texte vers le bas de la première image */
+  }
+}

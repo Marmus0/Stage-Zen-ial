@@ -1,0 +1,125 @@
+/* ==========================================================================
+   1. STYLE DE BASE (MOBILE FIRST - Écrans Téléphones)
+   ========================================================================== */
+
+.ow-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  background-color: #ffffff;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.ow-content {
+  padding: 15px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Section du haut : on inverse sur mobile pour afficher l'image AU-DESSUS du texte */
+.ow-section-top {
+  display: flex;
+  flex-direction: column-reverse; 
+}
+
+.ow-banner-wrapper {
+  width: 100%;
+  border-radius: 25px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.ow-banner-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.ow-main-text {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* Section du bas : deux colonnes côte à côte (Petite image gauche / Texte droite) */
+.ow-split-section {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.ow-split-image-box {
+  width: 45%;
+  border-radius: 25px;
+  overflow: hidden;
+}
+
+.ow-split-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.ow-split-text-box {
+  width: 55%;
+  color: #777;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+
+/* ==========================================================================
+   2. VERSION PC (Écrans de plus de 768px de large)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .ow-content {
+    max-width: 1100px; /* Aligné proprement sous ton grand header de site */
+    margin: 0 auto;
+    padding: 40px 20px;
+    gap: 50px;
+  }
+
+  /* Section du haut : repasse en ligne (Texte à gauche, grande image à droite) */
+  .ow-section-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 5%;
+  }
+
+  .ow-main-text {
+    width: 45%;
+    font-size: 1.05rem;
+    margin-bottom: 0;
+  }
+
+  .ow-banner-wrapper {
+    width: 50%;
+    margin-bottom: 0;
+  }
+
+  /* Section du bas : inversée comme sur ton dessin (Texte à gauche, petite image à droite) */
+  .ow-split-section {
+    gap: 5%;
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .ow-split-image-box {
+    width: 45%;
+    order: 2; /* Force l'image à se placer après le texte */
+  }
+
+  .ow-split-text-box {
+    width: 50%;
+    order: 1; /* Force le texte à se placer avant l'image */
+    font-size: 0.95rem;
+  }
+}

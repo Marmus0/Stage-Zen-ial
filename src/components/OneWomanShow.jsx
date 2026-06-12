@@ -1,14 +1,49 @@
 import React from 'react';
+import './OneWomanShow.css';
 
-export default function OneWomanShow() {
+import oneshowBanner from '../assets/oneshow.jpg'; 
+import oneshowSquare from '../assets/oneshow.jpg'; 
+
+export default function OneWomanShowPage() {
   return (
-    <div style={{ padding: '40px', textAlign: 'center', minHeight: '60vh' }}>
-      <h2 style={{ fontSize: '2.5rem', marginBottom: '20px', color: '#333' }}>
-        One Woman Show
-      </h2>
-      <p style={{ color: '#666', fontSize: '1.2rem' }}>
-        Découvre ici toutes les dates de spectacles, les extraits vidéos et les infos pour venir rire ensemble !
-      </p>
+    <div className="ow-container">
+      <main className="ow-content">
+        
+        {/* --- SECTION 1 (HAUT) --- */}
+        <section className="ow-section-top">
+          {/* Grand texte principal */}
+          <div className="ow-main-text">
+            <p>
+              Vous voulez rire ? Venez voir mon One Woman Show ! Vous ne serez pas déçu, 
+              vous allez rire du début à la fin. Un spectacle unique, plein d'énergie, 
+              d'anecdotes croustillantes et de bonne humeur partagée. 
+              Réservez vos places dès maintenant pour assurer votre soirée !
+            </p>
+          </div>
+
+          {/* Grande Image / Bannière */}
+          <div className="ow-banner-wrapper">
+            <img src={oneshowBanner} alt="Spectacle One Woman Show" className="ow-banner-img" />
+          </div>
+        </section>
+
+        {/* --- SECTION 2 (BAS) --- */}
+        <section className="ow-split-section">
+          {/* Petite image */}
+          <div className="ow-split-image-box">
+            <img src={oneshowSquare} alt="Détails spectacle" className="ow-split-img" />
+          </div>
+
+          {/* Texte à côté de la petite image */}
+          <div className="ow-split-text-box">
+            <p>
+              Dates des tournées, actus de dernière minute et surprises à venir... 
+              Ne manquez rien des prochaines représentations près de chez vous.
+            </p>
+          </div>
+        </section>
+
+      </main>
     </div>
   );
 }
