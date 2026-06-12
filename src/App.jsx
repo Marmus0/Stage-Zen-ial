@@ -4,7 +4,8 @@ import Carousel from './components/Carousel';
 import Livres from './components/Livres'; 
 import OneWomanShow from './components/OneWomanShow'; 
 import ZenialPage from './components/ZenialPage';     
-import Inscription from './components/Inscription'; // 👈 Nouveau
+import Inscription from './components/Inscription'; 
+import Reservation from './components/Reservation'; 
 import Footer from './components/Footer';
 import './index.css';
 
@@ -19,8 +20,10 @@ function App() {
         return <OneWomanShow />;
       case 'zenial':
         return <ZenialPage />;
-      case 'inscription': // 👈 Nouveau cas
+      case 'inscription': 
         return <Inscription />;
+      case 'reservation': 
+        return <Reservation />;
       case 'accueil':
       default:
         return <Carousel />;
@@ -29,6 +32,7 @@ function App() {
 
   return (
     <div className="app-layout">
+      
       <Header changePage={setCurrentPage} />
 
       <main className="app-content">

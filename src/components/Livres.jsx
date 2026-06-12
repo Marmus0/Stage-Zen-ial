@@ -21,7 +21,7 @@ const ACTIVITIES = [
     title: "Les livres - Tome 1",
     description: "Découvrez mon livre, disponible dès maintenant.",
     image: photo1000,
-    link: "https://www.amazon.fr/1000-fa%C3%A7ons-bouger-Sylvie-Zenial/dp/2382730064" // 👈 Remplace par le vrai lien
+    link: "https://www.amazon.fr/1000-fa%C3%A7ons-bouger-Sylvie-Zenial/dp/2382730064" // 👈 changer pour bode
   },
   {
     id: 2,

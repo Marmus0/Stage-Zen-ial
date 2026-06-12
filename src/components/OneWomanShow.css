@@ -1,125 +1,122 @@
 /* ==========================================================================
-   1. STYLE DE BASE (MOBILE FIRST - Écrans Téléphones)
+   1. VERSION MOBILE 
    ========================================================================== */
 
 .ow-container {
   width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
   background-color: #ffffff;
   font-family: sans-serif;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
 }
 
-.ow-content {
+.ow-grid-layout {
   padding: 15px;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  /* Grille mobile : Texte 1 se cale directement à droite de l'Image 1 */
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
 
-/* Section du haut : on inverse sur mobile pour afficher l'image AU-DESSUS du texte */
-.ow-section-top {
-  display: flex;
-  flex-direction: column-reverse; 
+/* Style des titres et paragraphes */
+.ow-block h2 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: #000;
 }
 
-.ow-banner-wrapper {
-  width: 100%;
-  border-radius: 25px;
-  overflow: hidden;
-  margin-bottom: 15px;
-}
-
-.ow-banner-img {
-  width: 100%;
-  display: block;
-  object-fit: cover;
-}
-
-.ow-main-text {
+.ow-block p {
   color: #666;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  text-align: justify;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
-/* Section du bas : deux colonnes côte à côte (Petite image gauche / Texte droite) */
-.ow-split-section {
-  display: flex;
-  gap: 15px;
-  align-items: flex-start;
-  margin-bottom: 20px;
-}
-
-.ow-split-image-box {
-  width: 45%;
-  border-radius: 25px;
-  overflow: hidden;
-}
-
-.ow-split-img {
+/* Style des images arrondies */
+.ow-block img {
   width: 100%;
   display: block;
+  border-radius: 25px;
   object-fit: cover;
 }
 
-.ow-split-text-box {
-  width: 55%;
-  color: #777;
-  font-size: 0.8rem;
-  line-height: 1.4;
+/* --- Placements sur Mobile --- */
+
+/* Image 1 en haut à gauche */
+.ow-img-principale {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* Texte 1 en haut à droite */
+.ow-text-desc {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Texte 2 en dessous sur toute la largeur */
+.ow-text-info {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+}
+
+/* Image 2 encore en dessous sur toute la largeur */
+.ow-img-secondaire {
+  grid-column: 1 / span 2;
+  grid-row: 3;
+}
+
+/* Image 3 tout en bas */
+.ow-img-tertiaire {
+  grid-column: 1 / span 2;
+  grid-row: 4;
 }
 
 
 /* ==========================================================================
-   2. VERSION PC (Écrans de plus de 768px de large)
+   2. VERSION PC 
    ========================================================================== */
 
 @media (min-width: 768px) {
-  .ow-content {
-    max-width: 1100px; /* Aligné proprement sous ton grand header de site */
+  .ow-grid-layout {
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 40px 20px;
-    gap: 50px;
+    padding: 50px 20px;
+    
+    /* Grille PC à 3 colonnes asymétriques */
+    grid-template-columns: 30% 35% 30%;
+    grid-template-rows: auto auto;
+    column-gap: 2.5%;
+    row-gap: 30px;
   }
 
-  /* Section du haut : repasse en ligne (Texte à gauche, grande image à droite) */
-  .ow-section-top {
-    flex-direction: row;
-    align-items: center;
-    gap: 5%;
+  /* Cache la 3ème image sur PC */
+  .mobile-only {
+    display: none;
   }
 
-  .ow-main-text {
-    width: 45%;
-    font-size: 1.05rem;
-    margin-bottom: 0;
+  /* Colonne de gauche : Premier bloc de texte */
+  .ow-text-desc {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-top: 50px;
   }
 
-  .ow-banner-wrapper {
-    width: 50%;
-    margin-bottom: 0;
+  /* Colonne centrale : Grande image qui prend toute la hauteur */
+  .ow-img-principale {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 
-  /* Section du bas : inversée comme sur ton dessin (Texte à gauche, petite image à droite) */
-  .ow-split-section {
-    gap: 5%;
-    align-items: center;
-    margin-bottom: 0;
+  /* Colonne de droite, en haut : Deuxième image */
+  .ow-img-secondaire {
+    grid-column: 3;
+    grid-row: 1;
   }
 
-  .ow-split-image-box {
-    width: 45%;
-    order: 2; /* Force l'image à se placer après le texte */
-  }
-
-  .ow-split-text-box {
-    width: 50%;
-    order: 1; /* Force le texte à se placer avant l'image */
-    font-size: 0.95rem;
+  /* Colonne de droite, en bas : Deuxième bloc de texte */
+  .ow-text-info {
+    grid-column: 3;
+    grid-row: 2;
+    padding-top: 20px;
   }
 }

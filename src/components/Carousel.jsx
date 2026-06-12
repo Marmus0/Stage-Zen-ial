@@ -60,7 +60,7 @@ export default function Carousel() {
         ))}
       </Swiper>
 
-      {/* Zone de texte dynamique basée sur la slide du milieu */}
+     
       <div className="activity-info">
         <h3>{ACTIVITIES[activeIndex]?.title}</h3>
         <p>{ACTIVITIES[activeIndex]?.description}</p>

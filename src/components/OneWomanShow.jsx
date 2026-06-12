@@ -1,47 +1,48 @@
 import React from 'react';
 import './OneWomanShow.css';
 
+// Import de tes images pour le One Woman Show
 import oneshowBanner from '../assets/oneshow.jpg'; 
 import oneshowSquare from '../assets/oneshow.jpg'; 
-
+import logoZenial from '../assets/logo.png'; 
 export default function OneWomanShowPage() {
   return (
     <div className="ow-container">
-      <main className="ow-content">
+      <main className="ow-grid-layout">
         
-        {/* --- SECTION 1 (HAUT) --- */}
-        <section className="ow-section-top">
-          {/* Grand texte principal */}
-          <div className="ow-main-text">
-            <p>
-              Vous voulez rire ? Venez voir mon One Woman Show ! Vous ne serez pas déçu, 
-              vous allez rire du début à la fin. Un spectacle unique, plein d'énergie, 
-              d'anecdotes croustillantes et de bonne humeur partagée. 
-              Réservez vos places dès maintenant pour assurer votre soirée !
-            </p>
-          </div>
+       
+        <div className="ow-block ow-text-desc">
+          <h2>DESCRIPTION DE L'activité</h2>
+          <p>
+            Vous voulez rire ? Venez voir mon One Woman Show ! Vous ne serez pas déçu, 
+            vous allez rire du début à la fin. Un spectacle unique, plein d'énergie, 
+            d'anecdotes croustillantes et de bonne humeur partagée.
+          </p>
+        </div>
 
-          {/* Grande Image / Bannière */}
-          <div className="ow-banner-wrapper">
-            <img src={oneshowBanner} alt="Spectacle One Woman Show" className="ow-banner-img" />
-          </div>
-        </section>
+        
+        <div className="ow-block ow-img-principale">
+          <img src={oneshowBanner} alt="Spectacle de One Woman Show" />
+        </div>
 
-        {/* --- SECTION 2 (BAS) --- */}
-        <section className="ow-split-section">
-          {/* Petite image */}
-          <div className="ow-split-image-box">
-            <img src={oneshowSquare} alt="Détails spectacle" className="ow-split-img" />
-          </div>
+        
+        <div className="ow-block ow-text-info">
+          <h2>information suplémentaire</h2>
+          <p>
+            Dates des tournées, actus de dernière minute et surprises à venir... 
+            Ne manquez rien des prochaines représentations près de chez vous.
+          </p>
+        </div>
 
-          {/* Texte à côté de la petite image */}
-          <div className="ow-split-text-box">
-            <p>
-              Dates des tournées, actus de dernière minute et surprises à venir... 
-              Ne manquez rien des prochaines représentations près de chez vous.
-            </p>
-          </div>
-        </section>
+        
+        <div className="ow-block ow-img-secondaire">
+          <img src={oneshowSquare} alt="Détails de la scène" />
+        </div>
+
+        
+        <div className="ow-block ow-img-tertiaire mobile-only">
+          <img src={logoZenial} alt="Logo de fin mobile" />
+        </div>
 
       </main>
     </div>

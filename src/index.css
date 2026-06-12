@@ -60,10 +60,10 @@ body {
    MÉCANISME RESPONSIVE PC vs MOBILE
 ───────────────────────────────────────── */
 
-/* --- 1. CONFIGURATION PAR DÉFAUT : MOBILE (image_3e7a46.png) --- */
+
 @media (max-width: 768px) {
   .zenial-layout-pc {
-    display: none; /* Cache la version PC sur mobile */
+    display: none; 
   }
 
   .zenial-layout-mobile {
@@ -104,7 +104,7 @@ body {
     align-items: center;
   }
   .mob-section-middle .cadre-violet {
-    border: 2px solid #8b5cf6; /* Reproduit l'encadré violet de ton dessin */
+    border: 2px solid #8b5cf6; 
     height: 160px;
   }
 
@@ -120,26 +120,26 @@ body {
     width: 100%;
   }
   .img-box-maquette-centre .img-box-maquette {
-    width: 65%; /* Plus étroite et centrée comme sur ton schéma */
+    width: 65%; 
     height: 160px;
   }
 }
 
-/* --- 2. CONFIGURATION ÉCRAN LARGE : PC (image_3e7a29.png) --- */
+
 @media (min-width: 769px) {
   .zenial-layout-mobile {
-    display: none; /* Cache la version mobile sur PC */
+    display: none; 
   }
 
   .zenial-layout-pc {
     display: grid;
-    grid-template-columns: 1fr 0.9fr 1fr; /* 3 colonnes alignées */
+    grid-template-columns: 1fr 0.9fr 1fr; 
     gap: 40px;
-    align-items: end; /* Aligne l'image du milieu vers le bas */
+    align-items: end; 
     padding-top: 40px;
   }
 
-  /* Hauteur des boîtes d'images sur PC */
+
   .pc-col-img-centre .img-box-maquette {
     height: 320px;
   }
@@ -154,7 +154,7 @@ body {
 
   .img-box-maquette.img-haute {
     height: 240px;
-    align-self: flex-start; /* Pousse l'image de droite vers le haut */
+    align-self: flex-start;
   }
 
   .pc-texte-sous-img {

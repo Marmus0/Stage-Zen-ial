@@ -1,5 +1,5 @@
 /* ==========================================================================
-   1. STRUCTURE MOBILE (MAQUETTE MOBILE FIRST)
+   1. STRUCTURE MOBILE (Conforme à la maquette mobile image_33fa3c.png)
    ========================================================================== */
 
 .zn-container {
@@ -10,19 +10,14 @@
   font-family: sans-serif;
 }
 
-.zn-content {
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-
-/* Sections mobiles : Image puis Texte */
-.zn-section-first, 
-.zn-section-second {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+.zn-grid-layout {
+  padding: 20px 15px;
+  display: grid;
+  /* Grille à 2 colonnes pour caler le texte à droite de la photo de Sylvie */
+  grid-template-columns: 45% 50%;
+  column-gap: 5%;
+  row-gap: 25px;
+  align-items: flex-start;
 }
 
 /* Style général des conteneurs d'images avec coins arrondis */
@@ -30,7 +25,6 @@
   width: 100%;
   border-radius: 25px;
   overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
 .zn-img-wrapper img {
@@ -39,77 +33,100 @@
   object-fit: cover;
 }
 
-/* Styles des textes */
+/* Styles généraux des blocs de textes */
 .zn-text-block h2 {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: #000000;
+  font-weight: bold;
 }
 
 .zn-text-block p {
   color: #666;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.85rem;
+  line-height: 1.4;
   text-align: justify;
 }
 
-/* Gestion de la 3ème image sur mobile */
-.mobile-only {
-  display: block;
+/* --- Placement des éléments sur la grille Mobile --- */
+
+/* Photo de Sylvie en haut à gauche */
+.zn-main-img {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* Texte de description en haut à droite */
+.zn-desc-text {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Texte d'info supplémentaire prend toute la largeur au milieu */
+.zn-info-text {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+}
+
+/* Le logo (Image 2) prend toute la largeur tout en bas */
+.zn-side-img {
+  grid-column: 1 / span 2;
+  grid-row: 3;
 }
 
 
 /* ==========================================================================
-   2. VERSION PC (Écrans larges - Disposition Maquette PC)
+   2. VERSION PC (Conforme à la maquette PC image_33fa19.png)
    ========================================================================== */
 
 @media (min-width: 768px) {
-  .zn-content {
+  .zn-grid-layout {
     max-width: 1100px;
     margin: 0 auto;
     padding: 50px 20px;
-    gap: 40px;
+    
+    /* Grille asymétrique en 3 colonnes distinctes */
+    grid-template-columns: 30% 35% 30%;
+    grid-template-rows: auto auto;
+    column-gap: 2.5%;
+    row-gap: 40px;
   }
 
-  /* Cache la 3ème image sur PC car la maquette n'en a que 2 au total */
-  .mobile-only {
-    display: none;
+  /* Textes et titres légèrement plus grands sur PC */
+  .zn-text-block h2 {
+    font-size: 1.2rem;
+  }
+  .zn-text-block p {
+    font-size: 0.95rem;
+    line-height: 1.5;
   }
 
-  /* Haut sur PC : Texte à gauche (35%), Image principale à droite (60%) */
-  .zn-section-first {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 5%;
+  /* --- Repositionnement complet pour l'effet escalier PC --- */
+
+  /* Colonne de gauche : Le texte de description */
+  .zn-desc-text {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-top: 40px; /* Aligné un peu plus bas que le haut du site */
   }
 
-  .zn-section-first .description {
-    width: 35%;
-    order: 1; /* Force le texte au début */
+  /* Colonne du milieu : La photo de Sylvie qui descend sur les deux lignes */
+  .zn-main-img {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 
-  .zn-section-first .principal {
-    width: 60%;
-    order: 2; /* Force l'image à droite */
+  /* Colonne de droite, ligne du haut : Le logo secondaire */
+  .zn-side-img {
+    grid-column: 3;
+    grid-row: 1;
   }
 
-  /* Bas sur PC : Image secondaire à gauche (40%), Texte info à droite (55%) */
-  .zn-section-second {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 5%;
-    margin-top: -50px; /* Effet de décalage escalier comme sur ton dessin */
-  }
-
-  .zn-section-second .secondaire {
-    width: 40%;
-    order: 1; /* L'image passe à gauche */
-  }
-
-  .zn-section-second .info-sup {
-    width: 55%;
-    order: 2; /* Le texte passe à droite */
-    padding-top: 100px; /* Aligne le texte vers le bas de la première image */
+  /* Colonne de droite, ligne du bas : Le texte d'info supplémentaire */
+  .zn-info-text {
+    grid-column: 3;
+    grid-row: 2;
+    padding-top: 10px;
   }
 }

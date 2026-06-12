@@ -1,0 +1,255 @@
+/* ==========================================================================
+   1. VARIABLES & FOND GLOBAL
+   ========================================================================== */
+.rdv-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f4f7f6; /* Léger gris bleuté apaisant, thème zen */
+  font-family: sans-serif;
+  padding: 20px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* La carte principale qui englobe le module */
+.rdv-card {
+  width: 100%;
+  max-width: 700px;
+  background-color: #ffffff;
+  border-radius: 25px; /* Reste fidèle à tes maquettes */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 30px 25px;
+  box-sizing: border-box;
+}
+
+.rdv-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.rdv-header h2 {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #111;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.rdv-header p {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+/* Structures des blocs étapes */
+.rdv-section {
+  margin-bottom: 25px;
+}
+
+.rdv-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+/* Styles des champs de saisie et selects */
+.rdv-select, .rdv-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e2e8f0;
+  border-radius: 15px;
+  font-size: 0.95rem;
+  color: #333;
+  background-color: #fafafa;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.rdv-select:focus, .rdv-input:focus {
+  border-color: #0066cc; /* Changement de couleur au focus (Bleu Zen'ial/Header) */
+  background-color: #fff;
+}
+
+/* ==========================================================================
+   2. GRILLE INTERACTIVE : LES JOURS
+   ========================================================================== */
+.rdv-days-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur mobile */
+  gap: 10px;
+}
+
+.rdv-day-btn {
+  background-color: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rdv-day-btn .day-name {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #444;
+}
+
+.rdv-day-btn .day-date {
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 2px;
+}
+
+/* État actif au clic */
+.rdv-day-btn.active, .rdv-slot-btn.active {
+  background-color: #0066cc;
+  border-color: #0066cc;
+}
+.rdv-day-btn.active .day-name, 
+.rdv-day-btn.active .day-date {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   3. GRILLE INTERACTIVE : LES CRÉNEAUX HORAIRES
+   ========================================================================== */
+.rdv-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colonnes horaires */
+  gap: 10px;
+}
+
+.rdv-slot-btn {
+  background-color: #f1f5f9;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #334155;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rdv-slot-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.rdv-slot-btn.active {
+  color: #ffffff;
+}
+
+/* Formulaire d'identité côte à côte */
+.rdv-inputs-row {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.rdv-inputs-row > div {
+  flex: 1;
+}
+
+/* Bouton principal de soumission */
+.rdv-submit-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 10px;
+}
+
+.rdv-submit-btn:hover {
+  background-color: #004da6;
+}
+
+/* ==========================================================================
+   4. ÉCRAN DE RÉUSSITE (SUCCESS SCREEN)
+   ========================================================================== */
+.rdv-success-box {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.success-icon {
+  width: 60px;
+  height: 60px;
+  background-color: #10b981; /* Vert de confirmation */
+  color: white;
+  font-size: 1.8rem;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px auto;
+}
+
+.rdv-success-box h3 {
+  font-size: 1.4rem;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.rdv-success-box p {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.rdv-btn-reset {
+  padding: 10px 20px;
+  background: transparent;
+  border: 2px solid #0066cc;
+  color: #0066cc;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rdv-btn-reset:hover {
+  background-color: #0066cc;
+  color: #fff;
+}
+
+/* ==========================================================================
+   5. AJUSTEMENT RESPONSIVE POUR ORDINATEUR (Dès 768px wide)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .rdv-card {
+    padding: 40px;
+  }
+  
+  /* Les jours passent sur 5 colonnes sur PC (Une belle ligne de semaine) */
+  .rdv-days-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  /* Les heures passent sur 4 colonnes */
+  .rdv-slots-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Nom et Email se mettent côte à côte sur PC */
+  .rdv-inputs-row {
+    flex-direction: row;
+  }
+}
