@@ -1,0 +1,52 @@
+.ml-container {
+  width: 100%;
+  min-height: 80vh;
+  padding: 60px 20px;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+}
+
+.ml-content {
+  width: 100%;
+  max-width: 800px; /* Une largeur de lecture confortable */
+  font-family: 'Arial', sans-serif;
+  line-height: 1.7;
+  color: #333333;
+}
+
+.ml-content h1 {
+  font-size: 2.4rem;
+  color: #0084b4; /* Utilise ici la couleur bleue de ton logo Zen'ial */
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.ml-subtitle {
+  text-align: center;
+  font-style: italic;
+  color: #777777;
+  margin-bottom: 40px;
+}
+
+.ml-section {
+  margin-bottom: 35px;
+}
+
+.ml-section h2 {
+  font-size: 1.3rem;
+  color: #111111;
+  border-bottom: 2px solid #f2f2f2;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+}
+
+.ml-section p {
+  font-size: 1rem;
+  color: #444444;
+  margin-bottom: 12px;
+}
+
+.ml-section strong {
+  color: #000000;
+}

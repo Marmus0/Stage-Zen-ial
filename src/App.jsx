@@ -6,6 +6,8 @@ import OneWomanShow from './components/OneWomanShow';
 import ZenialPage from './components/ZenialPage';     
 import Inscription from './components/Inscription'; 
 import Reservation from './components/Reservation'; 
+// 1. On importe la nouvelle page des mentions légales
+import MentionLegal from './components/MentionLegal'; 
 import Footer from './components/Footer';
 import './index.css';
 
@@ -24,6 +26,9 @@ function App() {
         return <Inscription />;
       case 'reservation': 
         return <Reservation />;
+      // 2. On ajoute le cas pour afficher les Mentions Légales
+      case 'mentions': 
+        return <MentionLegal />;
       case 'accueil':
       default:
         return <Carousel />;
@@ -39,7 +44,8 @@ function App() {
         {renderMainContent()}
       </main>
 
-      <Footer />
+      {/* 3. On passe le changePage au Footer pour lier le clic du bas */}
+      <Footer changePage={setCurrentPage} />
     </div>
   );
 }

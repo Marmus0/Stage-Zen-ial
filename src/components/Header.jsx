@@ -22,14 +22,20 @@ export default function Header({ changePage }) {
                 <img src={LogoZenial} alt="Zenial Logo" />
             </div>
 
-            {/* AU MILIEU : Bouton mobile */}
-            <button className="mobile-connect-btn">Se connecter</button>
+            {/* AU MILIEU : Bouton mobile (Redirige maintenant vers l'inscription) */}
+            <button 
+              className="mobile-connect-btn" 
+              onClick={() => goToPage('inscription')}
+              style={{ cursor: 'pointer' }}
+            >
+              Se connecter
+            </button>
 
             {/* À DROITE : Navigation ordinateur */}
             <nav className="desktop-nav">
                 <a onClick={() => goToPage('livres')} style={{ cursor: 'pointer' }}>Livres</a>
                 <a onClick={() => goToPage('show')} style={{ cursor: 'pointer' }}>One woman show</a>
-                <a onClick={() => goToPage('zenial')} style={{ cursor: 'pointer' }}>Zenial</a>
+                <a onClick={() => goToPage('zenial')} style={{ cursor: 'pointer' }}>Zen'ial</a>
                 <a onClick={() => goToPage('inscription')} className="register-link" style={{ cursor: 'pointer' }}>S'inscrire</a>
                 <a onClick={() => goToPage('reservation')} style={{ cursor: 'pointer' }}>Réservation</a>
             </nav>

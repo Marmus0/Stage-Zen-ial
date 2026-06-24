@@ -1,12 +1,19 @@
 import React from 'react';
 import './Footer.css'; 
 
-export default function Footer() {
+// 1. On récupère changePage ici entre les accolades
+export default function Footer({ changePage }) {
   return (
     <footer className="main-footer">
       <div className="footer-content">
         <div className="footer-left">
-          <a href="#mentions">Mention légal</a>
+          {/* 2. On remplace le href par le onClick */}
+          <a 
+            onClick={() => changePage && changePage('mentions')} 
+            style={{ cursor: 'pointer' }}
+          >
+            Mentions légales
+          </a>
         </div>
         <div className="footer-right">
           <a href="https://www.facebook.com/p/Zenial-voyante-maitre-reiki-enseignante-magn%C3%A9tiseuse-gu%C3%A9risseuse-100057588635119/" target="_blank" rel="noreferrer" aria-label="Facebook">

@@ -75,6 +75,25 @@
   grid-row: 3;
 }
 
+.zn-vertical-video {
+  /* 1. Correction de la grille (commence à la ligne 1 ou 2 selon ton design) */
+  grid-column: 1 / span 2; 
+  grid-row: 4;
+  
+  /* 2. Marges et look */
+  margin-top: 20px;
+  border-radius: 25px;
+  overflow: hidden; /* Permet aux coins de la vidéo de s'arrondir correctement */
+
+  /* 3. Ajustements TRÈS importants pour le format vertical (9:16) */
+  width: 100%;
+  max-width: 320px;       /* Évite que la vidéo devienne gigantesque */
+  aspect-ratio: 9 / 16;   /* Force le conteneur à rester vertical */
+  object-fit: cover;      /* Rplit bien le rectangle sans déformer l'image */
+  margin-left: auto;      /* Centre la vidéo horizontalement dans sa cellule */
+  margin-right: auto;
+}
+
 
 /* ==========================================================================
    2. VERSION PC (Conforme à la maquette PC image_33fa19.png)
@@ -129,4 +148,23 @@
     grid-row: 2;
     padding-top: 10px;
   }
+
+  .zn-vertical-video {
+  /* 1. Correction de la grille (commence à la ligne 1 ou 2 selon ton design) */
+  grid-column: 1 / span 2; 
+  grid-row: 4;
+  
+  /* 2. Marges et look */
+  margin-top: -300px;
+  border-radius: 25px;
+  overflow: hidden; /* Permet aux coins de la vidéo de s'arrondir correctement */
+
+  /* 3. Ajustements TRÈS importants pour le format vertical (9:16) */
+  width: 100%;
+  max-width: 320px;       /* Évite que la vidéo devienne gigantesque */
+  aspect-ratio: 9 / 16;   /* Force le conteneur à rester vertical */
+  object-fit: cover;      /* Rplit bien le rectangle sans déformer l'image */
+  margin-left: auto;      /* Centre la vidéo horizontalement dans sa cellule */
+  margin-right: auto;
+}
 }
